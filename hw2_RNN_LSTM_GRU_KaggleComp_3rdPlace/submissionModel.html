@@ -1,0 +1,2795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>biGRU</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import pandas as pd
+import numpy as np
+import torch
+from torch.utils.data import Dataset
+from scipy.interpolate import interp1d</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>class HARDataset(Dataset):
+    def __init__ (self, file_paths, labels, target_length=2048):
+        self.file_paths = file_paths
+        self.labels = labels
+        self.target_length = target_length
+    def __getitem__(self, idx):
+        file_path = self.file_paths[idx]
+        df = pd.read_csv(file_path)
+        if 'measurement type' in df.columns:
+            acc_data = df[df['measurement type'] == 'acceleration [m/s/s]']
+            raw_signal = acc_data[['x','y','z']].values
+        else:
+            vicon_cols = ['x [m]', 'y [m]', 'z [m]']
+            if not all(col in df.columns for col in vicon_cols):
+                 vicon_cols = ['x[m]', 'y[m]', 'z[m]']
+            raw_signal = df[vicon_cols].values        
+
+        original_length = len(raw_signal)
+        original_time = np.linspace(0,1,original_length)
+
+        target_time = np.linspace(0,1, self.target_length)
+
+        f = interp1d(original_time, raw_signal, axis=0, kind='linear')
+        interpolated_signal = f(target_time)
+        signal_tensor = torch.tensor(interpolated_signal, dtype=torch.float32).transpose(0,1)
+
+        if self.labels is not None:
+            label = torch.tensor(self.labels[idx], dtype=torch.long)
+            return signal_tensor, label
+        
+        return signal_tensor
+    
+    def __len__(self):
+        return len(self.file_paths)</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [3]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import pytorch_lightning as pl
+from torch.utils.data import DataLoader
+
+class HARDataModule(pl.LightningDataModule):
+    def __init__(self, train_paths, train_labels, val_paths, val_labels, batch_size=32):
+        super().__init__()
+        self.train_paths = train_paths
+        self.train_labels = train_labels
+        self.val_paths = val_paths
+        self.val_labels = val_labels
+        self.batch_size = batch_size
+    
+    def setup(self, stage=None):
+        self.train_dataset = HARDataset(self.train_paths, self.train_labels)
+        self.val_dataset = HARDataset(self.val_paths, self.val_labels)
+        
+    def train_dataloader(self):
+        return DataLoader(
+            self.train_dataset,
+            batch_size=self.batch_size,
+            shuffle=True,
+            num_workers=0,
+            pin_memory=True
+        )
+
+    def val_dataloader(self):
+        return DataLoader(
+            self.val_dataset,
+            batch_size=self.batch_size,
+            shuffle=False,
+            num_workers=0,
+            pin_memory=True
+        )</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/tqdm/auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [31]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import pytorch_lightning as pl
+from torchmetrics import F1Score
+
+class HARModel(pl.LightningModule):
+    def __init__(self, input_channels=3, hidden_size=64, num_layers=2, num_classes=18, lr=1e-3):
+        super().__init__()
+        self.save_hyperparameters()
+
+        self.conv1 = nn.Sequential(
+            nn.Conv1d(
+            in_channels=input_channels,
+            out_channels=64,
+            kernel_size=3,
+            padding=1
+            ),
+            nn.BatchNorm1d(64),
+            nn.ReLU(),
+            nn.Dropout(0.1) 
+        )
+
+        self.gru = nn.GRU(
+            input_size=64,
+            hidden_size=hidden_size,
+            num_layers=num_layers,
+            batch_first=True,
+            bidirectional=True,
+            dropout=0.3  
+        )
+
+        self.attention_layer = nn.Sequential(
+            nn.Linear(hidden_size * 2, hidden_size),
+            nn.Tanh(),
+            nn.Linear(hidden_size, 1)
+        )
+
+        self.classifier = nn.Sequential(
+            nn.Dropout(0.4),
+            nn.Linear(hidden_size * 2, num_classes)
+        )
+
+        self.loss_fn=nn.CrossEntropyLoss()
+        self.f1 = F1Score(task='multiclass', num_classes=num_classes, average="macro")
+
+
+    def forward(self, x):
+        # 1. קלט מקורי: (Batch, 3, Time)
+        # אנחנו לא עושים permute בהתחלה כי Conv1d רוצה את ה-3 באמצע!
+        
+        # 2. מעבר ב-CNN (ניפוח מ-3 ל-64 ערוצים)
+        x = self.conv1(x) # Output: (Batch, 64, Time)
+        
+        # 3. הכנה ל-GRU
+        # עכשיו הופכים מימדים כי GRU רוצה את הזמן באמצע (Batch, Time, Features)
+        x = x.permute(0, 2, 1) # (Batch, Time, 64)
+        
+        # 4. מעבר ב-GRU
+        gru_out, _ = self.gru(x) # (Batch, Time, hidden*2)
+        
+        # 5. Attention
+        attn_weights = self.attention_layer(gru_out) # (Batch, Time, 1)
+        attn_weights = F.softmax(attn_weights, dim=1) 
+        
+        # 6. Context Vector
+        context_vector = torch.sum(attn_weights * gru_out, dim=1) # (Batch, hidden*2)
+        
+        # 7. סיווג
+        output = self.classifier(context_vector) # (Batch, num_classes)
+        return output
+    
+    def training_step(self, batch, batch_idx):
+        x, y = batch
+        logits = self(x)
+        loss = self.loss_fn(logits, y)
+        self.log("train_loss", loss, prog_bar=True)
+        
+        return loss
+    
+    def validation_step(self, batch, batch_idx):
+        x, y = batch
+        logits = self(x)
+        loss = self.loss_fn(logits, y)
+        preds = torch.argmax(logits, dim=1)
+        self.f1(preds, y)
+        self.log("val_loss", loss, prog_bar=True)
+        self.log("val_f1", self.f1, prog_bar=True, on_step=False, on_epoch=True)
+        return loss
+    
+    def configure_optimizers(self):
+        optimizer = torch.optim.Adam(self.parameters(), lr=self.hparams.lr, weight_decay=1e-4)
+        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience = 5)
+
+        return {
+            'optimizer': optimizer,
+            'lr_scheduler': {
+                'scheduler': scheduler,
+                'monitor': 'val_loss'
+            }
+        }
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import pandas as pd
+import numpy as np
+import pytorch_lightning as pl
+from sklearn.model_selection import StratifiedGroupKFold
+from pytorch_lightning.callbacks import ModelCheckpoint
+
+base_path = '~/dl-hw2/datasets/bgu_book/bgu-i-cant-see-you-are-reading-a-book-again/'
+train_path = base_path + 'train.csv'
+labels_path = base_path + "unlabeled/unlabeled/"
+
+df = pd.read_csv(train_path)
+df['file_path'] = df['id'].apply(lambda x: f"{labels_path}/{x}.csv")
+label_map = { label: i for i, label in enumerate(sorted(df['activity'].unique()))}
+
+df['label_idx'] = df['activity'].map(label_map)</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [5]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>file_paths = df['file_path'].values
+labels = df['label_idx'].values
+groups = df['userid'].values
+
+sgkf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
+
+for fold_idx, (train_idx, val_idx) in enumerate(sgkf.split(file_paths,labels,groups)):
+    print(f"\n--- Starting Fold {fold_idx + 1} ---")
+
+    train_paths_fold = file_paths[train_idx]
+    train_labels_fold = labels[train_idx]
+    
+    val_paths_fold = file_paths[val_idx]
+    val_labels_fold = labels[val_idx]</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+--- Starting Fold 1 ---
+
+--- Starting Fold 2 ---
+
+--- Starting Fold 3 ---
+
+--- Starting Fold 4 ---
+
+--- Starting Fold 5 ---
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [23]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>data_module = HARDataModule(
+    train_paths=train_paths_fold,
+    train_labels=train_labels_fold,
+    val_paths=val_paths_fold,
+    val_labels=val_labels_fold,
+    batch_size=32 
+)
+
+# 2. יצירת המודל (מאתחל משקולות חדשות בכל Fold!)
+model = HARModel(
+    input_channels=3,
+    num_classes=len(label_map), # 18
+    lr=1e-3
+)
+
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [24]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Callback לשמירת המודל הטוב ביותר
+checkpoint_callback = ModelCheckpoint(
+dirpath=f"checkpoints/fold_{fold_idx}", # תיקייה נפרדת לכל Fold
+filename="best-checkpoint",
+monitor="val_f1",  # המדד שאנחנו עוקבים אחריו
+mode="max",        # אנחנו רוצים שה-F1 יהיה מקסימלי
+save_top_k=1,      # לשמור רק את הכי טוב
+verbose=True
+)
+
+trainer = pl.Trainer(
+    max_epochs=10,
+    accelerator="gpu",      # או "cpu" אם אין ברירה
+    devices=1,              # שימוש ב-GPU אחד
+    callbacks=[checkpoint_callback],
+    log_every_n_steps=10    # דיווח לוגים כל 10 צעדים
+)
+
+# הפקודה שמתחילה את האימון בפועל
+trainer.fit(model, data_module)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/lightning_fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /home/shaikar/.conda/envs/moment_clean/lib/python3.1 ...
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /home/shaikar/dl-hw2/checkpoints/fold_4 exists and is not empty.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">
+  | Name            | Type              | Params | Mode  | FLOPs
+----------------------------------------------------------------------
+0 | conv1           | Sequential        | 768    | train | 0    
+1 | gru             | GRU               | 124 K  | train | 0    
+2 | attention_layer | Sequential        | 8.3 K  | train | 0    
+3 | classifier      | Sequential        | 2.3 K  | train | 0    
+4 | loss_fn         | CrossEntropyLoss  | 0      | train | 0    
+5 | f1              | MulticlassF1Score | 0      | train | 0    
+----------------------------------------------------------------------
+135 K     Trainable params
+0         Non-trainable params
+135 K     Total params
+0.543     Total estimated model params size (MB)
+15        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Sanity Checking: |          | 0/? [00:00&lt;?, ?it/s]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=3` in the `DataLoader` to improve performance.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">                                                                           </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=3` in the `DataLoader` to improve performance.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 0: 100%|██████████| 1149/1149 [09:17&lt;00:00,  2.06it/s, v_num=24, train_loss=1.680, val_loss=1.720, val_f1=0.354]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 0, global step 1149: 'val_f1' reached 0.35441 (best 0.35441), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v5.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 1: 100%|██████████| 1149/1149 [05:38&lt;00:00,  3.39it/s, v_num=24, train_loss=1.510, val_loss=1.480, val_f1=0.465]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 1, global step 2298: 'val_f1' reached 0.46545 (best 0.46545), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v5.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 2: 100%|██████████| 1149/1149 [05:26&lt;00:00,  3.52it/s, v_num=24, train_loss=1.160, val_loss=1.470, val_f1=0.506]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 2, global step 3447: 'val_f1' reached 0.50608 (best 0.50608), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v5.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 3: 100%|██████████| 1149/1149 [05:26&lt;00:00,  3.51it/s, v_num=24, train_loss=1.180, val_loss=1.420, val_f1=0.521]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 3, global step 4596: 'val_f1' reached 0.52126 (best 0.52126), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v5.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 4: 100%|██████████| 1149/1149 [05:25&lt;00:00,  3.53it/s, v_num=24, train_loss=1.090, val_loss=1.380, val_f1=0.534]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 4, global step 5745: 'val_f1' reached 0.53410 (best 0.53410), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v5.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 5: 100%|██████████| 1149/1149 [05:27&lt;00:00,  3.51it/s, v_num=24, train_loss=1.200, val_loss=1.740, val_f1=0.518]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 5, global step 6894: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 6: 100%|██████████| 1149/1149 [05:25&lt;00:00,  3.53it/s, v_num=24, train_loss=0.836, val_loss=1.680, val_f1=0.491]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 6, global step 8043: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 7: 100%|██████████| 1149/1149 [05:23&lt;00:00,  3.55it/s, v_num=24, train_loss=0.582, val_loss=1.620, val_f1=0.543]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 7, global step 9192: 'val_f1' reached 0.54333 (best 0.54333), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v5.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 8: 100%|██████████| 1149/1149 [05:21&lt;00:00,  3.57it/s, v_num=24, train_loss=0.652, val_loss=1.660, val_f1=0.533]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 8, global step 10341: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 9: 100%|██████████| 1149/1149 [05:22&lt;00:00,  3.57it/s, v_num=24, train_loss=1.290, val_loss=1.660, val_f1=0.525]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 9, global step 11490: 'val_f1' was not in top 1
+`Trainer.fit` stopped: `max_epochs=10` reached.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 9: 100%|██████████| 1149/1149 [05:22&lt;00:00,  3.57it/s, v_num=24, train_loss=1.290, val_loss=1.660, val_f1=0.525]
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Tiny Time Mixers</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [24]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from tsfm_public.models.tinytimemixer import TinyTimeMixerModel
+from transformers import AutoConfig
+import torch
+import torch.nn as nn
+import pytorch_lightning as pl
+from torchmetrics import F1Score
+import random
+
+class HARTTM_Expert(pl.LightningModule):
+    def __init__(self, num_classes=18, lr=1e-3):
+        super().__init__()
+        self.save_hyperparameters()
+
+        # --- 1. Backbone Setup (Frozen) ---
+        repo_id = "ibm-granite/granite-timeseries-ttm-r1"
+        branch = "main" 
+        
+        config = AutoConfig.from_pretrained(repo_id, revision=branch, trust_remote_code=True)
+        # TTM עובד בצורה של "Patching", הוא מצפה לראות ערוץ בודד בכל פעם בארכיטקטורה הזו
+        config.num_input_channels = 1 
+        
+        self.backbone = TinyTimeMixerModel.from_pretrained(
+            repo_id, revision=branch, config=config, 
+            trust_remote_code=True, ignore_mismatched_sizes=True
+        )
+        
+        # הקפאה מוחלטת של המוח
+        for param in self.backbone.parameters():
+            param.requires_grad = False
+
+        # --- 2. The Smart Mixing Head (The "Decoder") ---
+        
+        # המודל מוציא 192 (או 96 תלוי בקונפיג) פיצ'רים לכל צעד זמן
+        # ה-Main Branch הוא בגודל 512 זמן, ו-96 פיצ'רים (לפי הקונפיג של tiny)
+        self.backbone_hidden_size = config.hidden_size # בדרך כלל 96 במודל tiny
+        
+        # שכבת ערבוב חכמה (Cross-Channel Attention)
+        # אנחנו נתייחס ל-3 הערוצים כ-Sequence באורך 3
+        self.mixer_dim = 128
+        
+        # מתאם: מכווץ את הפיצ'רים של TTM לגודל שאנחנו רוצים לעבוד איתו
+        self.adapter = nn.Linear(self.backbone_hidden_size, self.mixer_dim)
+        
+        # ה"דיקודר" שלנו: שכבת טרנספורמר שתלמד את הקשר בין X, Y, Z
+        encoder_layer = nn.TransformerEncoderLayer(d_model=self.mixer_dim, nhead=4, batch_first=True)
+        self.channel_mixer = nn.TransformerEncoder(encoder_layer, num_layers=1)
+        
+        # הראש הסופי
+        self.classifier = nn.Sequential(
+            nn.Flatten(), # (Batch, 3, mixer_dim) -&gt; (Batch, 3*mixer_dim)
+            nn.Linear(3 * self.mixer_dim, 256),
+            nn.BatchNorm1d(256), # נרמול עוזר מאוד ליציבות
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(256, num_classes)
+        )
+
+        self.loss_fn = nn.CrossEntropyLoss()
+        self.f1 = F1Score(task="multiclass", num_classes=num_classes, average="macro")
+
+    def forward(self, x):
+        # x shape: (Batch, 3, 2048)
+        batch_size, num_channels, seq_len = x.shape
+        
+        # --- שלב א: טיפול חכם בדאטה (Random Crop) ---
+        target_len = 512
+        
+        if self.training:
+            # באימון: חותכים חלון אקראי! ככה המודל רואה את כל הדאטה לאורך זמן
+            start_idx = random.randint(0, seq_len - target_len)
+            x_window = x[:, :, start_idx : start_idx + target_len]
+        else:
+            # בטסט/ולידציה: לוקחים את האמצע (או הסוף) בצורה דטרמיניסטית
+            start_idx = (seq_len - target_len) // 2
+            x_window = x[:, :, start_idx : start_idx + target_len]
+            
+        # x_window: (Batch, 3, 512)
+
+        # --- שלב ב: הכנה ל-TTM (Channel Independent) ---
+        # TTM רוצה לראות (Batch, Length, Channels=1). 
+        # אז אנחנו נהפוך את ה-Batch וה-Channels: נכניס לו Batch*3 דוגמאות
+        
+        # (Batch, 3, 512) -&gt; (Batch*3, 512, 1)
+        x_reshaped = x_window.reshape(batch_size * num_channels, target_len, 1)
+        x_reshaped = x_reshaped.permute(0, 2, 1) # (Batch*3, 1, 512) לטובת HuggingFace אם צריך, או נשאיר (B,L,C)
+        # תיקון קריטי: TTM מצפה ל (Batch, Length, Num_Channels)
+        x_in = x_window.permute(0, 2, 1) # (Batch, 512, 3)
+        
+        # אבל! TTM הוא Independent. כדי להבטיח את זה, נפריד ידנית:
+        # נריץ כל ערוץ בנפרד דרך ה-Backbone (כי הוא מצפה ל-Channel=1 בהגדרה שלנו למעלה)
+        # זה הטריק הכי בטוח.
+        
+        channel_outputs = []
+        for i in range(num_channels):
+            # לוקחים ערוץ i: (Batch, 512, 1)
+            single_channel_input = x_in[:, :, i:i+1] 
+            
+            # מריצים ב-Backbone
+            out = self.backbone(single_channel_input).last_hidden_state # (Batch, 512, 96)
+            
+            # עושים Global Average Pooling על הזמן (כמו קודם, זה עובד טוב)
+            # אנחנו רוצים וקטור אחד שמתאר את הערוץ הזה
+            pooled = out.mean(dim=1) # (Batch, 96)
+            channel_outputs.append(pooled)
+            
+        # עכשיו יש לנו רשימה של 3 טנזורים בגודל (Batch, 96)
+        
+        # --- שלב ג: המיקסר (Channel Mixing) ---
+        
+        # מחברים אותם חזרה לצורה של (Batch, 3, 96)
+        # כאן אנחנו אומרים: "הנה המידע הנקי מכל ערוץ"
+        stacked_features = torch.stack(channel_outputs, dim=1) # (Batch, 3, 96)
+        
+        # מעבירים דרך Adapter כדי לקבל גודל אחיד לטרנספורמר שלנו
+        features = self.adapter(stacked_features) # (Batch, 3, 128)
+        
+        # --- כאן הקסם: תשומת לב בין הערוצים ---
+        # הטרנספורמר לומד את הקשר בין ערוץ 0, 1 ו-2
+        mixed_features = self.channel_mixer(features) # (Batch, 3, 128)
+        
+        # --- שלב ד: סיווג ---
+        logits = self.classifier(mixed_features)
+        
+        return logits
+
+    # ... Training loop boilerplate ...
+    def training_step(self, batch, batch_idx):
+        x, y = batch
+        logits = self(x)
+        loss = self.loss_fn(logits, y)
+        self.log("train_loss", loss, prog_bar=True)
+        return loss
+
+    def validation_step(self, batch, batch_idx):
+        x, y = batch # x shape: (Batch, 3, 2048)
+        batch_size, channels, seq_len = x.shape
+        
+        # הגדרות לחלונות
+        window_size = 512
+        stride = 256 # חפיפה של 50% - זה ה-Standard המקצועי
+        
+        # 1. יצירת חלונות (Sliding Window)
+        # אנחנו משתמשים ב-unfold כדי לייצר את החלונות בצורה יעילה
+        # הפלט יהיה: (Batch, 3, Num_Windows, Window_Size)
+        windows = x.unfold(dimension=2, size=window_size, step=stride)
+        
+        # צריך לסדר את המימדים כדי להכניס למודל
+        # אנחנו רוצים: (Batch * Num_Windows, 3, 512)
+        # כלומר, אנחנו מתייחסים לכל חלון כאילו הוא דוגמה נפרדת (Batch בתוך Batch)
+        windows = windows.permute(0, 2, 1, 3) # (Batch, Num_Windows, 3, 512)
+        num_windows = windows.shape[1]
+        
+        # שיטוח ה-Batch והחלונות
+        x_reshaped = windows.reshape(batch_size * num_windows, channels, window_size)
+        
+        # 2. הרצה במודל
+        # המודל יחזיר תשובה לכל חלון בנפרד
+        logits = self(x_reshaped) # (Batch * Num_Windows, Num_Classes)
+        
+        # 3. איגוד התוצאות (Voting) 🗳️
+        # מחזירים לצורה המקורית כדי לעשות ממוצע לפי דוגמה
+        logits = logits.reshape(batch_size, num_windows, -1) # (Batch, Num_Windows, Num_Classes)
+        
+        # הממוצע המשוקלל (Mean Pooling over logits)
+        # זה אומר: "מה הדעה הממוצעת של המודל לאורך כל ה-3 שניות?"
+        avg_logits = logits.mean(dim=1) # (Batch, Num_Classes)
+        
+        # 4. חישוב Loss ו-Accuracy על הממוצע
+        loss = self.loss_fn(avg_logits, y)
+        preds = torch.argmax(avg_logits, dim=1)
+        
+        self.f1(preds, y)
+        self.log("val_loss", loss, prog_bar=True)
+        self.log("val_f1", self.f1, prog_bar=True, on_step=False, on_epoch=True)
+        
+        return loss
+        # בתוך HARTTM_Expert...
+        
+    def configure_optimizers(self):
+        # טריק של אלופים: מגדירים קבוצות פרמטרים עם קצבי למידה שונים!
+        # 1. הפרמטרים של ה-Backbone (נרצה שילמדו לאט)
+        backbone_params = list(self.backbone.parameters())
+        
+        # 2. הפרמטרים של הראש והמיקסר (נרצה שילמדו מהר)
+        head_params = list(self.adapter.parameters()) + \
+                        list(self.channel_mixer.parameters()) + \
+                        list(self.classifier.parameters())
+        
+        optimizer = torch.optim.Adam([
+            {'params': backbone_params, 'lr': 1e-5}, # LR נמוך מאוד למוח!
+            {'params': head_params, 'lr': 1e-3}      # LR רגיל לראש
+        ])
+        
+        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+            optimizer, mode='min', factor=0.1, patience=3
+        )
+        return {"optimizer": optimizer, "lr_scheduler": scheduler, "monitor": "val_loss"}</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [10]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from tsfm_public.models.tinytimemixer import TinyTimeMixerModel
+from transformers import AutoConfig
+import torch
+import torch.nn as nn
+import pytorch_lightning as pl
+from torchmetrics import F1Score
+import random</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [30]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>class HARTTM_Expert(pl.LightningModule):
+    def __init__(self, num_classes=18, lr=1e-3):
+        super().__init__()
+        self.save_hyperparameters()
+
+        # --- 1. Backbone Setup ---
+        repo_id = "ibm-granite/granite-timeseries-ttm-r1"
+        branch = "main" 
+        
+        config = AutoConfig.from_pretrained(repo_id, revision=branch, trust_remote_code=True)
+        config.num_input_channels = 1 
+        
+        self.backbone = TinyTimeMixerModel.from_pretrained(
+            repo_id, revision=branch, config=config, 
+            trust_remote_code=True, ignore_mismatched_sizes=True
+        )
+
+        # --- 2. The Smart Mixing Head ---
+        
+        # עדכון קריטי לפי הודעת השגיאה: המודל מוציא 1536 פיצ'רים לערוץ!
+        self.backbone_hidden_size = 1536 
+        
+        self.mixer_dim = 128
+        
+        # Adapter: עכשיו הוא יודע לקחת את ה-1536 ולהפוך אותם ל-128
+        self.adapter = nn.Linear(self.backbone_hidden_size, self.mixer_dim)
+        
+        # Mixer (Decoder)
+        encoder_layer = nn.TransformerEncoderLayer(d_model=self.mixer_dim, nhead=4, batch_first=True)
+        self.channel_mixer = nn.TransformerEncoder(encoder_layer, num_layers=1)
+        
+        # Classifier
+        self.classifier = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(3 * self.mixer_dim, 256), 
+            nn.BatchNorm1d(256), 
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(256, num_classes)
+        )
+
+        self.loss_fn = nn.CrossEntropyLoss()
+        self.f1 = F1Score(task="multiclass", num_classes=num_classes, average="macro")
+
+    def forward(self, x):
+        # x shape: (Batch, 3, 2048)
+        batch_size, num_channels, seq_len = x.shape
+        
+        # --- שלב א: Random Crop ---
+        target_len = 512
+        if self.training:
+            start_idx = random.randint(0, seq_len - target_len)
+            x_window = x[:, :, start_idx : start_idx + target_len]
+        else:
+            if seq_len == target_len:
+                x_window = x
+            else:
+                start_idx = (seq_len - target_len) // 2
+                x_window = x[:, :, start_idx : start_idx + target_len]
+
+        # --- שלב ב: Backbone ---
+        x_in = x_window.permute(0, 2, 1) # (Batch, 512, 3)
+        
+        channel_embeddings = [] 
+        
+        for i in range(num_channels):
+            # 1. חילוץ ערוץ בודד
+            single_channel_input = x_in[:, :, i:i+1] # (Batch, 512, 1)
+            
+            # 2. הרצה ב-Backbone
+            out = self.backbone(single_channel_input).last_hidden_state 
+            
+            # 3. Force Reshape
+            b, s = out.shape[0], out.shape[1]
+            out = out.reshape(b, s, -1) 
+            
+            # 4. Global Average Pooling -&gt; מקבלים וקטור (Batch, 1536)
+            pooled = out.mean(dim=1) 
+            
+            # 5. Adapter
+            # ה-Adapter מצפה ל-1536 ומקבל 1536. זה יעבוד!
+            adapted = self.adapter(pooled) # (Batch, 128)
+            
+            channel_embeddings.append(adapted)
+            
+        # --- שלב ג: Mixing ---
+        features = torch.stack(channel_embeddings, dim=1) # (Batch, 3, 128)
+        
+        mixed_features = self.channel_mixer(features) # (Batch, 3, 128)
+        
+        # --- שלב ד: סיווג ---
+        logits = self.classifier(mixed_features)
+        
+        return logits
+    
+    # ... Training loop boilerplate ...
+    def training_step(self, batch, batch_idx):
+        x, y = batch
+        logits = self(x)
+        loss = self.loss_fn(logits, y)
+        self.log("train_loss", loss, prog_bar=True)
+        return loss
+
+    def validation_step(self, batch, batch_idx):
+        x, y = batch 
+        batch_size, channels, seq_len = x.shape
+        
+        # Sliding Window Logic
+        window_size = 512
+        stride = 256 
+        
+        windows = x.unfold(dimension=2, size=window_size, step=stride)
+        windows = windows.permute(0, 2, 1, 3) 
+        num_windows = windows.shape[1]
+        
+        # Flatten for batch processing
+        x_reshaped = windows.reshape(batch_size * num_windows, channels, window_size)
+        
+        logits = self(x_reshaped) 
+        
+        # Reshape back and average
+        logits = logits.reshape(batch_size, num_windows, -1)
+        avg_logits = logits.mean(dim=1) 
+        
+        loss = self.loss_fn(avg_logits, y)
+        preds = torch.argmax(avg_logits, dim=1)
+        
+        self.f1(preds, y)
+        self.log("val_loss", loss, prog_bar=True)
+        self.log("val_f1", self.f1, prog_bar=True, on_step=False, on_epoch=True)
+        
+        return loss
+
+    def configure_optimizers(self):
+        backbone_params = list(self.backbone.parameters())
+        head_params = list(self.adapter.parameters()) + \
+                      list(self.channel_mixer.parameters()) + \
+                      list(self.classifier.parameters())
+        
+        optimizer = torch.optim.Adam([
+            {'params': backbone_params, 'lr': 1e-5}, 
+            {'params': head_params, 'lr': 1e-3}      
+        ])
+        
+        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+            optimizer, mode='min', factor=0.1, patience=3
+        )
+        return {"optimizer": optimizer, "lr_scheduler": scheduler, "monitor": "val_loss"}</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [42]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>from pytorch_lightning.callbacks import BaseFinetuning
+
+data_module = HARDataModule(
+    train_paths=train_paths_fold,
+    train_labels=train_labels_fold,
+    val_paths=val_paths_fold,
+    val_labels=val_labels_fold,
+    batch_size=32 
+)
+
+# 2. יצירת המודל (מאתחל משקולות חדשות בכל Fold!)
+model = HARTTM_Expert(
+    num_classes=len(label_map), # 18
+    lr=1e-3
+)
+# Callback לשמירת המודל הטוב ביותר
+checkpoint_callback = ModelCheckpoint(
+dirpath=f"checkpoints/fold_{fold_idx}", # תיקייה נפרדת לכל Fold
+filename="best-checkpoint",
+monitor="val_f1",  # המדד שאנחנו עוקבים אחריו
+mode="max",        # אנחנו רוצים שה-F1 יהיה מקסימלי
+save_top_k=1,      # לשמור רק את הכי טוב
+verbose=True
+)
+
+
+# אנחנו יוצרים Callback משלנו שיורש מ-BaseFinetuning
+class TTM_Finetuning(BaseFinetuning):
+    def __init__(self, unfreeze_at_epoch=3):
+        super().__init__()
+        self._unfreeze_at_epoch = unfreeze_at_epoch
+
+    def freeze_before_training(self, pl_module):
+        # בתחילת האימון: להקפיא את ה-Backbone
+        self.freeze(pl_module.backbone)
+
+    def finetune_function(self, pl_module, current_epoch, optimizer):
+        # מתי להפשיר?
+        if current_epoch == self._unfreeze_at_epoch:
+            print(f"\n❄️🔥 Unfreezing Backbone at Epoch {current_epoch}! Real learning starts now.\n")
+            self.unfreeze_and_add_param_group(
+                modules=pl_module.backbone,
+                optimizer=optimizer,
+                train_bn=True, # חשוב: מאפשר לנרמול להתעדכן
+            )
+
+# --- הרצה ---
+
+finetuning_callback = TTM_Finetuning(unfreeze_at_epoch=2) # באפוק 2 (השלישי) נפתח את המבערים
+
+trainer = pl.Trainer(
+    max_epochs=15, # תן לו קצת יותר זמן עכשיו
+    accelerator="gpu",
+    devices=1,
+    callbacks=[checkpoint_callback, finetuning_callback], # הוספנו את ה-Callback!
+    log_every_n_steps=10
+)
+
+trainer.fit(model, data_module)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Some weights of TinyTimeMixerModel were not initialized from the model checkpoint at ibm-granite/granite-timeseries-ttm-r1 and are newly initialized: ['encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.norm.norm.weight', 'encoder.patcher.bias', 'encoder.patcher.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/lightning_fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /home/shaikar/.conda/envs/moment_clean/lib/python3.1 ...
+INFO:p-980834:t-140071560926272:setup.py:_log_device_info:GPU available: True (cuda), used: True
+INFO:p-980834:t-140071560926272:setup.py:_log_device_info:TPU available: False, using: 0 TPU cores
+/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /home/shaikar/dl-hw2/checkpoints/fold_4 exists and is not empty.
+INFO:p-980834:t-140071560926272:cuda.py:set_nvidia_flags:LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+INFO:p-980834:t-140071560926272:model_summary.py:summarize:
+  | Name          | Type               | Params | Mode  | FLOPs
+---------------------------------------------------------------------
+0 | backbone      | TinyTimeMixerModel | 515 K  | eval  | 0    
+1 | adapter       | Linear             | 196 K  | train | 0    
+2 | channel_mixer | TransformerEncoder | 593 K  | train | 0    
+3 | classifier    | Sequential         | 103 K  | train | 0    
+4 | loss_fn       | CrossEntropyLoss   | 0      | train | 0    
+5 | f1            | MulticlassF1Score  | 0      | train | 0    
+---------------------------------------------------------------------
+893 K     Trainable params
+515 K     Non-trainable params
+1.4 M     Total params
+5.636     Total estimated model params size (MB)
+22        Modules in train mode
+151       Modules in eval mode
+0         Total Flops
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Sanity Checking: |          | 0/? [00:00&lt;?, ?it/s]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=3` in the `DataLoader` to improve performance.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">                                                                           </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=3` in the `DataLoader` to improve performance.
+/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/loops/fit_loop.py:534: Found 151 module(s) in eval mode at the start of training. This may lead to unexpected behavior during training. If this is intentional, you can ignore this warning.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 0: 100%|██████████| 1149/1149 [04:34&lt;00:00,  4.19it/s, v_num=19, train_loss=2.100, val_loss=2.130, val_f1=0.225]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 0, global step 1149: 'val_f1' reached 0.22519 (best 0.22519), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 1: 100%|██████████| 1149/1149 [04:34&lt;00:00,  4.18it/s, v_num=19, train_loss=1.880, val_loss=2.020, val_f1=0.266]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 1, global step 2298: 'val_f1' reached 0.26616 (best 0.26616), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+❄️🔥 Unfreezing Backbone at Epoch 2! Real learning starts now.
+
+Epoch 2:   0%|          | 0/1149 [00:00&lt;?, ?it/s, v_num=19, train_loss=1.880, val_loss=2.020, val_f1=0.266]           </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/callbacks/finetuning.py:246: The provided params to be frozen already exist within another group of this optimizer. Those parameters will be skipped.
+HINT: Did you init your optimizer in `configure_optimizer` as such:
+ &lt;class 'torch.optim.adam.Adam'&gt;(filter(lambda p: p.requires_grad, self.parameters()), ...) 
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 2: 100%|██████████| 1149/1149 [05:00&lt;00:00,  3.82it/s, v_num=19, train_loss=2.050, val_loss=1.940, val_f1=0.279]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 2, global step 3447: 'val_f1' reached 0.27851 (best 0.27851), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 3: 100%|██████████| 1149/1149 [05:02&lt;00:00,  3.80it/s, v_num=19, train_loss=2.150, val_loss=1.880, val_f1=0.296]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 3, global step 4596: 'val_f1' reached 0.29589 (best 0.29589), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 4: 100%|██████████| 1149/1149 [05:10&lt;00:00,  3.71it/s, v_num=19, train_loss=1.840, val_loss=1.860, val_f1=0.318]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 4, global step 5745: 'val_f1' reached 0.31822 (best 0.31822), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 5: 100%|██████████| 1149/1149 [05:08&lt;00:00,  3.73it/s, v_num=19, train_loss=2.090, val_loss=1.840, val_f1=0.333]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 5, global step 6894: 'val_f1' reached 0.33266 (best 0.33266), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 6: 100%|██████████| 1149/1149 [05:06&lt;00:00,  3.75it/s, v_num=19, train_loss=1.680, val_loss=1.830, val_f1=0.333]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 6, global step 8043: 'val_f1' reached 0.33314 (best 0.33314), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 7: 100%|██████████| 1149/1149 [05:25&lt;00:00,  3.53it/s, v_num=19, train_loss=1.860, val_loss=1.890, val_f1=0.328]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_save_monitor_checkpoint:Epoch 7, global step 9192: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 8: 100%|██████████| 1149/1149 [06:09&lt;00:00,  3.11it/s, v_num=19, train_loss=1.420, val_loss=1.810, val_f1=0.319]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_save_monitor_checkpoint:Epoch 8, global step 10341: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 9: 100%|██████████| 1149/1149 [05:45&lt;00:00,  3.32it/s, v_num=19, train_loss=1.650, val_loss=1.780, val_f1=0.331]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_save_monitor_checkpoint:Epoch 9, global step 11490: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 10: 100%|██████████| 1149/1149 [05:04&lt;00:00,  3.78it/s, v_num=19, train_loss=1.650, val_loss=1.790, val_f1=0.385]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 10, global step 12639: 'val_f1' reached 0.38501 (best 0.38501), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 11: 100%|██████████| 1149/1149 [05:10&lt;00:00,  3.70it/s, v_num=19, train_loss=1.850, val_loss=1.690, val_f1=0.374]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_save_monitor_checkpoint:Epoch 11, global step 13788: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 12: 100%|██████████| 1149/1149 [05:09&lt;00:00,  3.71it/s, v_num=19, train_loss=1.720, val_loss=1.730, val_f1=0.366]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_save_monitor_checkpoint:Epoch 12, global step 14937: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 13: 100%|██████████| 1149/1149 [05:04&lt;00:00,  3.77it/s, v_num=19, train_loss=1.880, val_loss=1.730, val_f1=0.375]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_save_monitor_checkpoint:Epoch 13, global step 16086: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 14: 100%|██████████| 1149/1149 [05:17&lt;00:00,  3.62it/s, v_num=19, train_loss=2.040, val_loss=1.710, val_f1=0.387]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">INFO:p-980834:t-140071560926272:model_checkpoint.py:_update_best_and_save:Epoch 14, global step 17235: 'val_f1' reached 0.38707 (best 0.38707), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt' as top 1
+INFO:p-980834:t-140071560926272:fit_loop.py:done:`Trainer.fit` stopped: `max_epochs=15` reached.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 14: 100%|██████████| 1149/1149 [05:17&lt;00:00,  3.62it/s, v_num=19, train_loss=2.040, val_loss=1.710, val_f1=0.387]
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>ResNet1D</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>class ResNetBlock(nn.Module):
+    def __init__(self, in_channels, out_channels, stride=1):
+        super().__init__()
+        
+        # --- השכבה הראשונה בבלוק ---
+        # מחשבה: "תפוס דפוסים מקומיים" (עליות/ירידות קטנות).
+        # stride: אם הוא 2, אנחנו מקטינים את אורך האות בחצי (דחיסה).
+        # padding=1: שומרים על הגודל (שלא יצטמצם לנו האות בטעות).
+        # bias=False: כי יש BatchNorm מיד אחרי, אז ה-Bias מיותר (טריק של מקצוענים לחסוך חישובים).
+        self.conv1 = nn.Conv1d(in_channels, out_channels, kernel_size=3, stride=stride, padding=1, bias=False)
+        self.bn1 = nn.BatchNorm1d(out_channels) # מנרמל את הנתונים כדי שהרשת לא תשתגע. חובה ברשתות עמוקות.
+        self.relu = nn.ReLU(inplace=True) # אקטיבציה: "אם זה שלילי, תאפס. אם חיובי, תעביר".
+        
+        # --- השכבה השנייה בבלוק ---
+        # מחשבה: "תעבד את מה שמצאנו בשכבה הראשונה".
+        # כאן תמיד stride=1 כי את הדחיסה (אם צריך) כבר עשינו בראשונה.
+        self.conv2 = nn.Conv1d(out_channels, out_channels, kernel_size=3, stride=1, padding=1, bias=False)
+        self.bn2 = nn.BatchNorm1d(out_channels)
+
+        # --- קיצור הדרך (The Shortcut / Residual Connection) ---
+        # זה הסוד של ResNet!
+        # המטרה: לאפשר למידע (ולגרדיאנטים) לזרום "חלק" מההתחלה לסוף.
+        # הבעיה: אם שינינו את הגודל של האות (עם stride=2) או את מספר הערוצים בתוך הבלוק,
+        # אי אפשר סתם לחבר את הקלט (x) לפלט. הם לא באותו גודל.
+        # הפתרון: שכבת התאמה קטנה (Conv 1x1) שמכווצת את ה-x המקורי כדי שיתאים בגודל לפלט החדש.
+        self.shortcut = nn.Sequential()
+        if stride != 1 or in_channels != out_channels:
+            self.shortcut = nn.Sequential(
+                nn.Conv1d(in_channels, out_channels, kernel_size=1, stride=stride, bias=False),
+                nn.BatchNorm1d(out_channels)
+            )
+
+    def forward(self, x):
+        out = self.relu(self.bn1(self.conv1(x))) # הרצה רגילה
+        out = self.bn2(self.conv2(out))          # הרצה רגילה
+        
+        out += self.shortcut(x) # &lt;--- הום ראן! ⚾
+        # כאן אנחנו מחברים את הקלט המקורי (x) לתוצאה של העיבוד (out).
+        # זה אומר לרשת: "תלמדי רק את ההפרש (Residual), אל תנסי ללמוד הכל מחדש".
+        
+        out = self.relu(out) # אקטיבציה סופית
+        return out</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [18]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>class HAR_ResNet1D(pl.LightningModule):
+    def __init__(self, num_classes=18, in_channels=3, lr=1e-3):
+        super().__init__()
+        self.save_hyperparameters()
+
+        # --- דלת הכניסה (The Stem) ---
+        # המחשבה: האות הגולמי הוא רועש וארוך מדי (למשל 3000 דגימות).
+        # אנחנו רוצים ישר על ההתחלה להיות אגרסיביים.
+        # kernel_size=7: חלון גדול. תסתכל על איזור רחב באות בבת אחת.
+        # stride=2: ישר חותכים את אורך האות בחצי.
+        # MaxPool: עוד חיתוך בחצי.
+        # תוצאה: הקטנו את האות פי 4 כבר בהתחלה, וניפחנו את הערוצים מ-3 ל-64.
+        self.initial_conv = nn.Sequential(
+            nn.Conv1d(in_channels, 64, kernel_size=7, stride=2, padding=3, bias=False),
+            nn.BatchNorm1d(64),
+            nn.ReLU(inplace=True),
+            nn.MaxPool1d(kernel_size=3, stride=2, padding=1)
+        )
+
+        # --- הקומות (The Layers) ---
+        # המבנה הקלאסי: "פירמידה".
+        # ככל שעולים למעלה (יותר עמוק ברשת):
+        # 1. מספר הערוצים גדל (64 -&gt; 128 -&gt; 256 -&gt; 512). המודל נהיה "חכם" יותר.
+        # 2. אורך הזמן מתכווץ (בגלל stride=2 בכל בלוק חדש). המודל רואה תמונה יותר "כללית".
+        
+        self.layer1 = self._make_layer(64, 64, 2)            # נשארים ב-64 ערוצים
+        self.layer2 = self._make_layer(64, 128, 2, stride=2) # קופצים ל-128, מכווצים זמן בחצי
+        self.layer3 = self._make_layer(128, 256, 2, stride=2)# קופצים ל-256, מכווצים זמן בחצי
+        self.layer4 = self._make_layer(256, 512, 2, stride=2)# קופצים ל-512, מכווצים זמן בחצי
+
+        # --- הראש (The Head) ---
+        # המחשבה: בסוף יש לנו טנזור בגודל (Batch, 512, Time_Length_Is_Small).
+        # לא מעניין אותנו *מתי* קרה הדפוס, אלא *האם* הוא קרה.
+        # AdaptiveAvgPool1d(1): לוקח את הממוצע של כל הזמן שנשאר.
+        # הופך את (Batch, 512, T) ---&gt; ל-(Batch, 512, 1).
+        # בעצם: "סכם לי את כל מה שראית בווקטור אחד של 512 מספרים".
+        self.avg_pool = nn.AdaptiveAvgPool1d(1) 
+        
+        # הקלאסיפייר הפשוט בסוף
+        self.classifier = nn.Linear(512, num_classes)
+
+        self.loss_fn = nn.CrossEntropyLoss()
+        self.f1 = F1Score(task="multiclass", num_classes=num_classes, average="macro")
+
+    # פונקציית עזר לבניית קומות (סתם כדי לא לכתוב קוד כפול)
+    def _make_layer(self, in_channels, out_channels, num_blocks, stride=1):
+        layers = []
+        # הבלוק הראשון בקומה הוא זה שעושה את השינוי (מגדיל ערוצים / מקטין זמן)
+        layers.append(ResNetBlock(in_channels, out_channels, stride))
+        # שאר הבלוקים בקומה שומרים על הגודל רק מעמיקים את החישוביות
+        for _ in range(1, num_blocks):
+            layers.append(ResNetBlock(out_channels, out_channels))
+        return nn.Sequential(*layers)
+
+    def forward(self, x):
+        # המרה קטנה: PyTorch Conv1d חייב לקבל (Batch, Channels, Time)
+        # אם הדאטה שלך מגיע כ-(Batch, Time, Channels), אנחנו מסובבים אותו.
+        if x.shape[1] != 3: 
+             x = x.permute(0, 2, 1)
+
+        # זרימה במורד המפל:
+        out = self.initial_conv(x) # עיבוד ראשוני אגרסיבי
+        out = self.layer1(out)     # לימוד דפוסים פשוטים
+        out = self.layer2(out)     # לימוד דפוסים מורכבים יותר
+        out = self.layer3(out)     # ...
+        out = self.layer4(out)     # לימוד דפוסים אבסטרקטיים ("זה נראה כמו ריצה")
+        
+        out = self.avg_pool(out)   # סיכום המידע
+        out = out.flatten(1)       # השטחה לקראת הקלאסיפייר
+        logits = self.classifier(out) # החלטה סופית
+        return logits
+    
+    def training_step(self, batch, batch_idx):
+        x, y = batch
+        logits = self(x)
+        loss = self.loss_fn(logits, y)
+        self.log("train_loss", loss, prog_bar=True)
+        return loss
+
+    def validation_step(self, batch, batch_idx):
+        x, y = batch
+        logits = self(x)
+        loss = self.loss_fn(logits, y)
+        preds = torch.argmax(logits, dim=1)
+        self.f1(preds, y)
+        self.log("val_loss", loss, prog_bar=True)
+        self.log("val_f1", self.f1, prog_bar=True, on_epoch=True)
+        return loss
+    
+    def configure_optimizers(self):
+        optimizer = torch.optim.AdamW(self.parameters(), lr=self.hparams.lr, weight_decay=1e-4)
+        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+            optimizer, mode='min', factor=0.1, patience=3
+        )
+        return {"optimizer": optimizer, "lr_scheduler": scheduler, "monitor": "val_loss"}</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [22]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>data_module = HARDataModule(
+    train_paths=train_paths_fold,
+    train_labels=train_labels_fold,
+    val_paths=val_paths_fold,
+    val_labels=val_labels_fold,
+    batch_size=32 
+)
+
+# 2. יצירת המודל (מאתחל משקולות חדשות בכל Fold!)
+model = HAR_ResNet1D()
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [24]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Callback לשמירת המודל הטוב ביותר
+checkpoint_callback = ModelCheckpoint(
+dirpath=f"checkpoints/fold_{fold_idx}", # תיקייה נפרדת לכל Fold
+filename="best-checkpoint",
+monitor="val_f1",  # המדד שאנחנו עוקבים אחריו
+mode="max",        # אנחנו רוצים שה-F1 יהיה מקסימלי
+save_top_k=1,      # לשמור רק את הכי טוב
+verbose=True
+)
+
+trainer = pl.Trainer(
+    max_epochs=20,
+    accelerator="gpu",      # או "cpu" אם אין ברירה
+    devices=1,              # שימוש ב-GPU אחד
+    callbacks=[checkpoint_callback],
+    log_every_n_steps=10    # דיווח לוגים כל 10 צעדים
+)
+
+# הפקודה שמתחילה את האימון בפועל
+trainer.fit(model, data_module)</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/lightning_fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /home/shaikar/.conda/envs/moment_clean/lib/python3.1 ...
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /home/shaikar/dl-hw2/checkpoints/fold_4 exists and is not empty.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+
+  | Name         | Type              | Params | Mode  | FLOPs
+-------------------------------------------------------------------
+0 | initial_conv | Sequential        | 1.5 K  | train | 0    
+1 | layer1       | Sequential        | 49.7 K | train | 0    
+2 | layer2       | Sequential        | 181 K  | train | 0    
+3 | layer3       | Sequential        | 723 K  | train | 0    
+4 | layer4       | Sequential        | 2.9 M  | train | 0    
+5 | avg_pool     | AdaptiveAvgPool1d | 0      | train | 0    
+6 | classifier   | Linear            | 9.2 K  | train | 0    
+7 | loss_fn      | CrossEntropyLoss  | 0      | train | 0    
+8 | f1           | MulticlassF1Score | 0      | train | 0    
+-------------------------------------------------------------------
+3.9 M     Trainable params
+0         Non-trainable params
+3.9 M     Total params
+15.416    Total estimated model params size (MB)
+75        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Sanity Checking: |          | 0/? [00:00&lt;?, ?it/s]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=3` in the `DataLoader` to improve performance.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">                                                                            </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">/home/shaikar/.conda/envs/moment_clean/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=3` in the `DataLoader` to improve performance.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 0: 100%|██████████| 1149/1149 [04:33&lt;00:00,  4.19it/s, v_num=26, train_loss=1.500, val_loss=1.680, val_f1=0.381]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 0, global step 1149: 'val_f1' reached 0.38073 (best 0.38073), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 1: 100%|██████████| 1149/1149 [04:24&lt;00:00,  4.35it/s, v_num=26, train_loss=1.290, val_loss=1.390, val_f1=0.462]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 1, global step 2298: 'val_f1' reached 0.46208 (best 0.46208), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 2: 100%|██████████| 1149/1149 [04:24&lt;00:00,  4.35it/s, v_num=26, train_loss=0.850, val_loss=1.420, val_f1=0.528]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 2, global step 3447: 'val_f1' reached 0.52841 (best 0.52841), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 3: 100%|██████████| 1149/1149 [04:25&lt;00:00,  4.33it/s, v_num=26, train_loss=0.751, val_loss=1.720, val_f1=0.504]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 3, global step 4596: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 4: 100%|██████████| 1149/1149 [04:26&lt;00:00,  4.31it/s, v_num=26, train_loss=0.709, val_loss=1.500, val_f1=0.591]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 4, global step 5745: 'val_f1' reached 0.59112 (best 0.59112), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 5: 100%|██████████| 1149/1149 [04:27&lt;00:00,  4.30it/s, v_num=26, train_loss=0.509, val_loss=1.360, val_f1=0.575]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 5, global step 6894: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 6: 100%|██████████| 1149/1149 [04:30&lt;00:00,  4.25it/s, v_num=26, train_loss=0.636, val_loss=1.880, val_f1=0.581]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 6, global step 8043: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 7: 100%|██████████| 1149/1149 [04:28&lt;00:00,  4.27it/s, v_num=26, train_loss=1.070, val_loss=1.390, val_f1=0.627]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 7, global step 9192: 'val_f1' reached 0.62718 (best 0.62718), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 8: 100%|██████████| 1149/1149 [04:29&lt;00:00,  4.26it/s, v_num=26, train_loss=0.734, val_loss=1.390, val_f1=0.633]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 8, global step 10341: 'val_f1' reached 0.63261 (best 0.63261), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 9: 100%|██████████| 1149/1149 [04:29&lt;00:00,  4.26it/s, v_num=26, train_loss=0.628, val_loss=2.010, val_f1=0.614]</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 9, global step 11490: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 10: 100%|██████████| 1149/1149 [04:34&lt;00:00,  4.19it/s, v_num=26, train_loss=0.293, val_loss=1.470, val_f1=0.637] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 10, global step 12639: 'val_f1' reached 0.63716 (best 0.63716), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 11: 100%|██████████| 1149/1149 [04:25&lt;00:00,  4.32it/s, v_num=26, train_loss=0.311, val_loss=1.450, val_f1=0.652] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 11, global step 13788: 'val_f1' reached 0.65226 (best 0.65226), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 12: 100%|██████████| 1149/1149 [04:27&lt;00:00,  4.30it/s, v_num=26, train_loss=0.313, val_loss=1.510, val_f1=0.637] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 12, global step 14937: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 13: 100%|██████████| 1149/1149 [04:30&lt;00:00,  4.25it/s, v_num=26, train_loss=0.605, val_loss=1.460, val_f1=0.652] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 13, global step 16086: 'val_f1' reached 0.65245 (best 0.65245), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 14: 100%|██████████| 1149/1149 [04:27&lt;00:00,  4.30it/s, v_num=26, train_loss=0.443, val_loss=1.460, val_f1=0.652] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 14, global step 17235: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 15: 100%|██████████| 1149/1149 [04:28&lt;00:00,  4.28it/s, v_num=26, train_loss=0.146, val_loss=1.460, val_f1=0.647] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 15, global step 18384: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 16: 100%|██████████| 1149/1149 [04:31&lt;00:00,  4.23it/s, v_num=26, train_loss=0.296, val_loss=1.450, val_f1=0.647] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 16, global step 19533: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 17: 100%|██████████| 1149/1149 [04:57&lt;00:00,  3.86it/s, v_num=26, train_loss=0.491, val_loss=1.470, val_f1=0.649] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 17, global step 20682: 'val_f1' was not in top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 18: 100%|██████████| 1149/1149 [05:04&lt;00:00,  3.78it/s, v_num=26, train_loss=0.472, val_loss=1.400, val_f1=0.661] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 18, global step 21831: 'val_f1' reached 0.66096 (best 0.66096), saving model to '/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt' as top 1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 19: 100%|██████████| 1149/1149 [05:05&lt;00:00,  3.77it/s, v_num=26, train_loss=0.124, val_loss=1.470, val_f1=0.656] </div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Epoch 19, global step 22980: 'val_f1' was not in top 1
+`Trainer.fit` stopped: `max_epochs=20` reached.
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Epoch 19: 100%|██████████| 1149/1149 [05:05&lt;00:00,  3.77it/s, v_num=26, train_loss=0.124, val_loss=1.470, val_f1=0.656]
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Inference</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [33]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import pandas as pd
+import torch
+from torch.utils.data import Dataset, DataLoader
+import numpy as np
+from tqdm import tqdm
+import os
+
+# --- 1. הגדרות נתיבים (עדכן את הנתיב לצ'קפוינט החדש!) ---
+# שים לב: אני משתמש בנתיב מתוך הלוג שלך
+CHECKPOINT_PATH = "/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt" 
+METADATA_PATH = base_path+"metadata.csv"
+TEST_DATA_DIR = "./" 
+
+import pandas as pd
+import numpy as np
+import torch
+from torch.utils.data import Dataset, DataLoader
+from scipy.interpolate import interp1d
+import os
+from tqdm import tqdm
+import torch.nn.functional as F
+
+# --- Classes must be defined/imported before loading checkpoints ---
+# (Assuming HARModel, HARTTM_Expert, HAR_ResNet1D are already defined in your notebook)
+
+class TestDataset(Dataset):
+    def __init__(self, metadata_path, data_dir, target_length=2048):
+        self.meta = pd.read_csv(metadata_path)
+        self.data_dir = data_dir
+        self.target_length = target_length
+        
+    def __len__(self):
+        return len(self.meta)
+    
+    def __getitem__(self, idx):
+        row = self.meta.iloc[idx]
+        sample_id = row['sample_id']
+        file_path = os.path.join(self.data_dir, f"{sample_id}.csv")
+        
+        try:
+            # 1. Read Data
+            df = pd.read_csv(file_path)
+            
+            # 2. Handle missing/renamed columns (Robustness)
+            if 'measurement type' in df.columns:
+                acc_data = df[df['measurement type'] == 'acceleration [m/s/s]']
+                raw_signal = acc_data[['x','y','z']].values
+            else:
+                vicon_cols = ['x [m]', 'y [m]', 'z [m]']
+                if not all(col in df.columns for col in vicon_cols):
+                     vicon_cols = ['x[m]', 'y[m]', 'z[m]'] # Fallback
+                raw_signal = df[vicon_cols].values        
+            
+            # 3. INTERPOLATION (Crucial for Ensemble Consistency)
+            # We must resize to 2048 to match the training distribution
+            original_length = len(raw_signal)
+            if original_length == 0: raise ValueError("Empty file")
+            
+            original_time = np.linspace(0, 1, original_length)
+            target_time = np.linspace(0, 1, self.target_length)
+            
+            f = interp1d(original_time, raw_signal, axis=0, kind='linear')
+            interpolated_signal = f(target_time)
+            
+            # 4. Convert to Tensor (Time, Channels) -&gt; (Channels, Time)
+            signal_tensor = torch.tensor(interpolated_signal, dtype=torch.float32).transpose(0,1)
+            
+        except Exception as e:
+            # Fallback for corrupted files
+            # print(f"Error reading {sample_id}: {e}")
+            signal_tensor = torch.zeros((3, self.target_length), dtype=torch.float32)
+            
+        return signal_tensor, sample_id
+# --- 3. פונקציית החיזוי ---
+def generate_submission(model, test_loader, device):
+    model.eval()
+    model.to(device)
+    
+    all_preds = []
+    all_sample_ids = []
+    softmax = torch.nn.Softmax(dim=1)
+    
+    with torch.no_grad():
+        for signal, sample_id in tqdm(test_loader, desc="Predicting"):
+            signal = signal.to(device) # (1, 3, Length)
+            
+            # ResNet יכול לקבל אורך משתנה בזכות ה-AdaptiveAvgPool!
+            # אבל כדי להיות בטוחים ויציבים, נשתמש ב-Sliding Window כמו מקודם
+            # או שנכניס את כל האות במכה (ResNet מסוגל לזה).
+            # בוא נלך על בטוח: הכנסת כל האות (כי ResNet גמיש)
+            # אם יש בעיית זיכרון, נחזור ל-Window.
+            
+            logits = model(signal) # (1, 18)
+            probs = softmax(logits)
+            
+            all_preds.append(probs.cpu().numpy())
+            all_sample_ids.extend(sample_id.numpy())
+            
+    return np.vstack(all_preds), all_sample_ids
+
+# --- 4. ביצוע ---
+
+# טעינת המודל המנצח
+print(f"Loading ResNet form {CHECKPOINT_PATH}...")
+model = HAR_ResNet1D.load_from_checkpoint(CHECKPOINT_PATH)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+test_dataset = TestDataset(METADATA_PATH, TEST_DATA_DIR)
+test_loader = DataLoader(test_dataset, batch_size=1, shuffle=False, num_workers=4)
+
+print("Starting inference...")
+probs, ids = generate_submission(model, test_loader, device)
+
+print("Formatting submission...")
+sample_sub = pd.read_csv(base_path + 'sample_submission.csv')
+columns = [col for col in sample_sub.columns if col != 'sample_id']
+
+submission_df = pd.DataFrame(probs, columns=columns)
+submission_df.insert(0, 'sample_id', ids)
+
+# שמירה בשם חדש כדי לא לדרוס את הקודם
+submission_df.to_csv("submission_resnet_v1.csv", index=False)
+print("✅ Done! Saved to submission_resnet_v1.csv (Score ~0.66)")</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Loading ResNet form /home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt...
+Starting inference...
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Predicting:   2%|▏         | 1676/74744 [00:06&lt;04:43, 257.63it/s]
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-error">---------------------------------------------------------------------------
+KeyboardInterrupt                         Traceback (most recent call last)
+Cell In[33], line 112
+    109 test_loader = DataLoader(test_dataset, batch_size=1, shuffle=False, num_workers=4)
+    111 print("Starting inference...")
+--&gt; 112 probs, ids = generate_submission(model, test_loader, device)
+    114 print("Formatting submission...")
+    115 sample_sub = pd.read_csv(base_path + 'sample_submission.csv')
+
+Cell In[33], line 93, in generate_submission(model, test_loader, device)
+     85 signal = signal.to(device) # (1, 3, Length)
+     87 # ResNet יכול לקבל אורך משתנה בזכות ה-AdaptiveAvgPool!
+     88 # אבל כדי להיות בטוחים ויציבים, נשתמש ב-Sliding Window כמו מקודם
+     89 # או שנכניס את כל האות במכה (ResNet מסוגל לזה).
+     90 # בוא נלך על בטוח: הכנסת כל האות (כי ResNet גמיש)
+     91 # אם יש בעיית זיכרון, נחזור ל-Window.
+---&gt; 93 logits = model(signal) # (1, 18)
+     94 probs = softmax(logits)
+     96 all_preds.append(probs.cpu().numpy())
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/module.py:1751, in Module._wrapped_call_impl(self, *args, **kwargs)
+   1749     return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]
+   1750 else:
+-&gt; 1751     return self._call_impl(*args, **kwargs)
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/module.py:1762, in Module._call_impl(self, *args, **kwargs)
+   1757 # If we don't have any hooks, we want to skip the rest of the logic in
+   1758 # this function, and just call forward.
+   1759 if not (self._backward_hooks or self._backward_pre_hooks or self._forward_hooks or self._forward_pre_hooks
+   1760         or _global_backward_pre_hooks or _global_backward_hooks
+   1761         or _global_forward_hooks or _global_forward_pre_hooks):
+-&gt; 1762     return forward_call(*args, **kwargs)
+   1764 result = None
+   1765 called_always_called_hooks = set()
+
+Cell In[18], line 64, in HAR_ResNet1D.forward(self, x)
+     62 out = self.initial_conv(x) # עיבוד ראשוני אגרסיבי
+     63 out = self.layer1(out)     # לימוד דפוסים פשוטים
+---&gt; 64 out = self.layer2(out)     # לימוד דפוסים מורכבים יותר
+     65 out = self.layer3(out)     # ...
+     66 out = self.layer4(out)     # לימוד דפוסים אבסטרקטיים ("זה נראה כמו ריצה")
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/module.py:1751, in Module._wrapped_call_impl(self, *args, **kwargs)
+   1749     return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]
+   1750 else:
+-&gt; 1751     return self._call_impl(*args, **kwargs)
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/module.py:1762, in Module._call_impl(self, *args, **kwargs)
+   1757 # If we don't have any hooks, we want to skip the rest of the logic in
+   1758 # this function, and just call forward.
+   1759 if not (self._backward_hooks or self._backward_pre_hooks or self._forward_hooks or self._forward_pre_hooks
+   1760         or _global_backward_pre_hooks or _global_backward_hooks
+   1761         or _global_forward_hooks or _global_forward_pre_hooks):
+-&gt; 1762     return forward_call(*args, **kwargs)
+   1764 result = None
+   1765 called_always_called_hooks = set()
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/container.py:240, in Sequential.forward(self, input)
+    238 def forward(self, input):
+    239     for module in self:
+--&gt; 240         input = module(input)
+    241     return input
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/module.py:1751, in Module._wrapped_call_impl(self, *args, **kwargs)
+   1749     return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]
+   1750 else:
+-&gt; 1751     return self._call_impl(*args, **kwargs)
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/module.py:1762, in Module._call_impl(self, *args, **kwargs)
+   1757 # If we don't have any hooks, we want to skip the rest of the logic in
+   1758 # this function, and just call forward.
+   1759 if not (self._backward_hooks or self._backward_pre_hooks or self._forward_hooks or self._forward_pre_hooks
+   1760         or _global_backward_pre_hooks or _global_backward_hooks
+   1761         or _global_forward_hooks or _global_forward_pre_hooks):
+-&gt; 1762     return forward_call(*args, **kwargs)
+   1764 result = None
+   1765 called_always_called_hooks = set()
+
+Cell In[12], line 35, in ResNetBlock.forward(self, x)
+     33 def forward(self, x):
+     34     out = self.relu(self.bn1(self.conv1(x))) # הרצה רגילה
+---&gt; 35     out = self.bn2(self.conv2(out))          # הרצה רגילה
+     37     out += self.shortcut(x) # &lt;--- הום ראן! ⚾
+     38     # כאן אנחנו מחברים את הקלט המקורי (x) לתוצאה של העיבוד (out).
+     39     # זה אומר לרשת: "תלמדי רק את ההפרש (Residual), אל תנסי ללמוד הכל מחדש".
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/module.py:1751, in Module._wrapped_call_impl(self, *args, **kwargs)
+   1749     return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]
+   1750 else:
+-&gt; 1751     return self._call_impl(*args, **kwargs)
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/module.py:1762, in Module._call_impl(self, *args, **kwargs)
+   1757 # If we don't have any hooks, we want to skip the rest of the logic in
+   1758 # this function, and just call forward.
+   1759 if not (self._backward_hooks or self._backward_pre_hooks or self._forward_hooks or self._forward_pre_hooks
+   1760         or _global_backward_pre_hooks or _global_backward_hooks
+   1761         or _global_forward_hooks or _global_forward_pre_hooks):
+-&gt; 1762     return forward_call(*args, **kwargs)
+   1764 result = None
+   1765 called_always_called_hooks = set()
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/conv.py:375, in Conv1d.forward(self, input)
+    374 def forward(self, input: Tensor) -&gt; Tensor:
+--&gt; 375     return self._conv_forward(input, self.weight, self.bias)
+
+File ~/.conda/envs/moment_clean/lib/python3.11/site-packages/torch/nn/modules/conv.py:370, in Conv1d._conv_forward(self, input, weight, bias)
+    358 if self.padding_mode != "zeros":
+    359     return F.conv1d(
+    360         F.pad(
+    361             input, self._reversed_padding_repeated_twice, mode=self.padding_mode
+   (...)    368         self.groups,
+    369     )
+--&gt; 370 return F.conv1d(
+    371     input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+    372 )
+
+KeyboardInterrupt: </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [34]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>def get_model_predictions(model_class, checkpoint_path, test_loader, device, model_name="Model"):
+    print(f"--- Processing {model_name} ---")
+    
+    # 1. Initialize &amp; Load
+    # We instantiate the class first
+    model = model_class() 
+    
+    # Load checkpoint
+    checkpoint = torch.load(checkpoint_path, map_location=device)
+    
+    # Robust loading (handles 'state_dict' wrapper vs direct keys)
+    if 'state_dict' in checkpoint:
+        state_dict = checkpoint['state_dict']
+    elif 'model_state_dict' in checkpoint:
+        state_dict = checkpoint['model_state_dict']
+    else:
+        state_dict = checkpoint
+        
+    # Fix parameter naming mismatch (e.g., if saved with 'model.' prefix)
+    new_state_dict = {}
+    for k, v in state_dict.items():
+        name = k.replace("model.", "") if k.startswith("model.") else k
+        new_state_dict[name] = v
+        
+    model.load_state_dict(new_state_dict, strict=False) # strict=False is safer for partial matches
+    model.to(device)
+    model.eval()
+    
+    all_probs = []
+    
+    # 2. Inference Loop
+    with torch.no_grad():
+        for batch in tqdm(test_loader, desc=f"Predicting {model_name}"):
+            inputs, _ = batch # Discard sample_ids for now
+            inputs = inputs.to(device)
+            
+            # ResNet specific reshape if needed (ResNet usually takes B, 3, L)
+            # Your ResNet code expects (Batch, Channels, Time) which matches TTM/BiGRU
+            # So no reshape needed based on your provided code!
+            
+            logits = model(inputs)
+            
+            # 3. Softmax (Crucial for Ensemble)
+            probs = F.softmax(logits, dim=1)
+            all_probs.append(probs.cpu().numpy())
+            
+    return np.concatenate(all_probs)</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [35]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># --- Configuration ---
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+BATCH_SIZE = 32 # Higher batch size is faster
+METADATA_PATH = base_path + "metadata.csv"
+TEST_DATA_DIR = "./" # Update if needed
+
+# 1. Prepare Data
+test_dataset = TestDataset(METADATA_PATH, TEST_DATA_DIR, target_length=2048)
+test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=4)
+
+# 2. Get Predictions from each Expert
+# NOTE: Pass the CLASS name (e.g. HARModel), NOT an instance (HARModel())
+
+# v4: TTM
+probs_ttm = get_model_predictions(
+    model_class=HARTTM_Expert, # Pass the class!
+    checkpoint_path="/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt",
+    test_loader=test_loader,
+    device=device,
+    model_name="TTM (v4)"
+)
+
+# v5: BiGRU
+probs_gru = get_model_predictions(
+    model_class=HARModel, # Pass the class!
+    checkpoint_path="/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v5.ckpt",
+    test_loader=test_loader,
+    device=device,
+    model_name="BiGRU (v5)"
+)
+
+# v6: ResNet
+probs_resnet = get_model_predictions(
+    model_class=HAR_ResNet1D, # Pass the class!
+    checkpoint_path="/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt",
+    test_loader=test_loader,
+    device=device,
+    model_name="ResNet (v6)"
+)
+
+# 3. Ensemble Strategy (Weighted Average)
+# TTM often captures global context better, ResNet local patterns.
+# A safe starting point is equal weights, or slightly higher for your best F1 score model.
+# Let's assume ResNet had the best single score (0.66) based on logs.
+
+w_ttm = 0.3
+w_gru = 0.3
+w_resnet = 0.4
+
+ensemble_probs = (probs_ttm * w_ttm) + (probs_gru * w_gru) + (probs_resnet * w_resnet)
+final_preds = np.argmax(ensemble_probs, axis=1)
+
+# 4. Create Submission
+# Re-load sample IDs to ensure alignment
+sample_ids = test_dataset.meta['sample_id'].values
+
+submission = pd.DataFrame({
+    'sample_id': sample_ids,
+    'prediction': final_preds # Ensure this matches the column name required by Kaggle (e.g., 'activity')
+})
+
+# If submission requires specific column names/mappings, apply them here
+# Example: If 'prediction' needs to be mapped back to string labels:
+# inverse_label_map = {v: k for k, v in label_map.items()}
+# submission['activity'] = submission['prediction'].map(inverse_label_map)
+
+submission.to_csv("submission_ensemble_weighted_v1.csv", index=False)
+print("✅ Ensemble submission saved!")</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">--- Processing TTM (v4) ---
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Some weights of TinyTimeMixerModel were not initialized from the model checkpoint at ibm-granite/granite-timeseries-ttm-r1 and are newly initialized: ['encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.0.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.0.mixer_layers.1.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.0.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.1.mixer_layers.1.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.0.patch_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.feature_mixer.norm.norm.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.gating_block.attn_layer.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.gating_block.attn_layer.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.mlp.fc1.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.mlp.fc1.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.mlp.fc2.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.mlp.fc2.weight', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.norm.norm.bias', 'encoder.mlp_mixer_encoder.mixers.2.mixer_layers.1.patch_mixer.norm.norm.weight', 'encoder.patcher.bias', 'encoder.patcher.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Predicting TTM (v4): 100%|██████████| 2336/2336 [00:50&lt;00:00, 46.08it/s]
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">--- Processing BiGRU (v5) ---
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Predicting BiGRU (v5): 100%|██████████| 2336/2336 [00:17&lt;00:00, 134.69it/s]
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">--- Processing ResNet (v6) ---
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Predicting ResNet (v6): 100%|██████████| 2336/2336 [00:12&lt;00:00, 188.16it/s]
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">✅ Ensemble submission saved!
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [41]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import pandas as pd
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch.utils.data import Dataset, DataLoader
+from scipy.interpolate import interp1d
+import os
+from tqdm import tqdm
+
+# --- 1. CONFIGURATION ---
+BATCH_SIZE = 32
+TARGET_LENGTH = 2048  # CRITICAL: Must match the length used during training
+base_path = '~/dl-hw2/datasets/bgu_book/bgu-i-cant-see-you-are-reading-a-book-again/' # As per your notebook
+METADATA_PATH = base_path + "metadata.csv"
+SAMPLE_SUB_PATH = base_path + "sample_submission.csv"
+TEST_DATA_DIR = labels_path # Update if your test csv files are elsewhere
+
+# Checkpoints
+CKPT_TTM = "/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v4.ckpt"
+CKPT_GRU = "/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v5.ckpt"
+CKPT_RES = "/home/shaikar/dl-hw2/checkpoints/fold_4/best-checkpoint-v6.ckpt"
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+# --- 2. DATASET (With Interpolation Fix) ---
+class TestDataset(Dataset):
+    def __init__(self, sample_ids, data_dir, target_length=2048):
+        self.sample_ids = sample_ids
+        self.data_dir = data_dir
+        self.target_length = target_length
+        
+    def __len__(self):
+        return len(self.sample_ids)
+    
+    def __getitem__(self, idx):
+        sample_id = self.sample_ids[idx]
+        file_path = os.path.join(self.data_dir, f"{sample_id}.csv")
+        
+        try:
+            # 1. Read Data
+            df = pd.read_csv(file_path)
+            
+            # 2. Robust Column Selection
+            if 'measurement type' in df.columns:
+                acc_data = df[df['measurement type'] == 'acceleration [m/s/s]']
+                raw_signal = acc_data[['x','y','z']].values
+            else:
+                vicon_cols = ['x [m]', 'y [m]', 'z [m]']
+                if not all(col in df.columns for col in vicon_cols):
+                     vicon_cols = ['x[m]', 'y[m]', 'z[m]']
+                raw_signal = df[vicon_cols].values        
+            
+            # 3. ROBUST INTERPOLATION LOGIC
+            original_length = len(raw_signal)
+            
+            # Case A: Empty file
+            if original_length == 0:
+                interpolated_signal = np.zeros((self.target_length, 3))
+                
+            # Case B: Single point (Cannot interpolate line, must repeat value)
+            elif original_length == 1:
+                # Create a shape (2048, 3) where every row is that single value
+                interpolated_signal = np.tile(raw_signal, (self.target_length, 1))
+                
+            # Case C: Normal Data (Use Extrapolation to fix boundary NaNs)
+            else:
+                original_time = np.linspace(0, 1, original_length)
+                target_time = np.linspace(0, 1, self.target_length)
+                
+                # fill_value="extrapolate" is the KEY fix for floating point NaNs!
+                f = interp1d(original_time, raw_signal, axis=0, kind='linear', fill_value="extrapolate")
+                interpolated_signal = f(target_time)
+
+            # 4. Final Safety Net (Just in case)
+            if np.isnan(interpolated_signal).any():
+                interpolated_signal = np.nan_to_num(interpolated_signal)
+
+            # Convert to Tensor (Channels, Time)
+            signal_tensor = torch.tensor(interpolated_signal, dtype=torch.float32).transpose(0,1)
+            
+        except Exception as e:
+            # print(f"Error reading {sample_id}: {e}") # Uncomment to debug specific files
+            signal_tensor = torch.zeros((3, self.target_length), dtype=torch.float32)
+            
+        return signal_tensor
+# --- 3. INFERENCE FUNCTION ---
+def get_probs(model_class, checkpoint_path, loader, model_name):
+    print(f"Loading {model_name}...")
+    
+    # Initialize the model CLASS (not instance)
+    model = model_class() 
+    
+    # Load Weights
+    checkpoint = torch.load(checkpoint_path, map_location=device)
+    state_dict = checkpoint.get('state_dict') or checkpoint.get('model_state_dict') or checkpoint
+    
+    # Clean state_dict keys if they have "model." prefix
+    clean_state_dict = {k.replace("model.", ""): v for k, v in state_dict.items()}
+    
+    # Load and Eval
+    model.load_state_dict(clean_state_dict, strict=False)
+    model.to(device)
+    model.eval()
+    
+    probs_list = []
+    
+    with torch.no_grad():
+        for batch in tqdm(loader, desc=f"Running {model_name}"):
+            batch = batch.to(device)
+            logits = model(batch)
+            # Apply Softmax to get Probabilities
+            probs = F.softmax(logits, dim=1)
+            probs_list.append(probs.cpu().numpy())
+            
+    return np.vstack(probs_list)
+
+# --- 4. MAIN EXECUTION ---
+
+# A. Prepare Submission Structure
+print("Reading sample_submission.csv...")
+sample_sub = pd.read_csv(SAMPLE_SUB_PATH)
+sample_ids = sample_sub['sample_id'].values
+class_columns = [col for col in sample_sub.columns if col != 'sample_id']
+print(f"Found {len(class_columns)} classes.")
+
+# B. Prepare Loader
+test_dataset = TestDataset(sample_ids, TEST_DATA_DIR, target_length=TARGET_LENGTH)
+test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=4)
+
+# C. Get Predictions (Probabilities)
+# IMPORTANT: Pass the CLASS names (HARTTM_Expert), not instances (HARTTM_Expert())
+# probs_v4 = get_probs(HARTTM_Expert, CKPT_TTM, test_loader, "TTM (v4)")
+# probs_v5 = get_probs(HARModel, CKPT_GRU, test_loader, "BiGRU (v5)")
+probs_v6 = get_probs(HAR_ResNet1D, CKPT_RES, test_loader, "ResNet (v6)")
+
+# D. Weighted Ensemble
+# Giving slightly more weight to ResNet/TTM as they are usually stronger on this data
+w_ttm, w_gru, w_res = 0, 0, 1 
+
+ensemble_probs =  probs_v6 
+# ensemble_probs = (probs_v4 * w_ttm) + (probs_v5 * w_gru) + (probs_v6 * w_res)
+
+
+# E. Create Final DataFrame
+submission_df = pd.DataFrame(ensemble_probs, columns=class_columns)
+submission_df.insert(0, 'sample_id', sample_ids)
+
+# F. Save
+output_filename = "submission_ensemble_final2.csv"
+submission_df.to_csv(output_filename, index=False)
+print(f"✅ Submission saved to {output_filename} with shape {submission_df.shape}")
+print(submission_df.head())</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Reading sample_submission.csv...
+Found 18 classes.
+Loading ResNet (v6)...
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream output-stderr">Running ResNet (v6): 100%|██████████| 2336/2336 [02:44&lt;00:00, 14.23it/s]
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">✅ Submission saved to submission_ensemble_final2.csv with shape (74744, 19)
+   sample_id  brushing_teeth      idle  preparing_sandwich  reading_book  \
+0          1        0.195249  0.000962            0.040868  3.483242e-07   
+1          9        0.522475  0.000010            0.376977  3.825811e-04   
+2         12        0.274461  0.000001            0.695306  1.252583e-03   
+3         16        0.251414  0.000195            0.712208  1.479958e-02   
+4         17        0.178351  0.000010            0.793549  2.351086e-03   
+
+    stairs_down     stairs_up        typing   using_phone  \
+0  6.002852e-09  6.186367e-09  4.352095e-04  4.000921e-05   
+1  2.686809e-13  5.109525e-12  5.349227e-07  8.720218e-09   
+2  1.755449e-16  1.626525e-13  8.732378e-08  1.995599e-09   
+3  1.314706e-15  1.320387e-13  2.244184e-08  4.288822e-09   
+4  9.581193e-17  4.496244e-14  4.954416e-09  1.362182e-09   
+
+   using_remote_control  walking_freely  walking_holding_a_tray  \
+0          1.224043e-06    1.053203e-03            1.850367e-01   
+1          3.640118e-08    1.495866e-06            3.711913e-06   
+2          6.823118e-08    4.400449e-08            3.352664e-07   
+3          9.031573e-06    1.162505e-08            4.801825e-07   
+4          2.359667e-06    8.186043e-09            1.582085e-07   
+
+   walking_with_handbag  walking_with_hands_in_pockets  \
+0              0.000116                   2.888335e-04   
+1              0.000134                   1.147248e-06   
+2              0.000030                   1.918416e-10   
+3              0.000036                   2.283354e-08   
+4              0.000018                   1.135120e-09   
+
+   walking_with_object_underarm  washing_face_and_hands  washing_mug  \
+0                  2.517493e-04                0.000485     0.003594   
+1                  3.600103e-09                0.059254     0.037827   
+2                  3.329842e-11                0.001890     0.025671   
+3                  7.292659e-11                0.001959     0.019348   
+4                  2.382972e-11                0.002020     0.023660   
+
+   washing_plate       writing  
+0       0.571615  2.350474e-06  
+1       0.002930  2.556043e-06  
+2       0.001388  9.021929e-10  
+3       0.000031  1.306050e-07  
+4       0.000039  1.250391e-08  
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="export-footer">
+        Exported with <a href="https://www.runcell.dev/tool/ipynb-to-html">runcell</a> — convert notebooks to HTML or PDF anytime at runcell.dev.
+    </footer>
+</body>
+</html>
